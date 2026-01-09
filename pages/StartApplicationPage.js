@@ -65,7 +65,7 @@ export class StartApplicationPage extends BasePage {
       "//mat-option/span[contains(text(), 'Twitter')]"
     );
 
-    this.referredByFriedOptionFromDropDown = page.locator(
+    this.referredByFriendOptionFromDropDown = page.locator(
       "//mat-option/span[contains(text(), 'Referred by a friend')]"
     );
 
@@ -125,7 +125,7 @@ export class StartApplicationPage extends BasePage {
 
     this.originalPrice = page.locator("//s[contains(.,'$')]");
 
-    
+    this.centPercentRefund = page.locator("//span[@class='info-primary']");
   }
 
   /**

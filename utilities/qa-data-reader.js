@@ -1,5 +1,5 @@
 // Import the required 'fs' module to read the file
-import { readFileSync } from 'fs';
+import { readFileSync } from "fs";
 
 /**
  * @typedef {Object} PriceData
@@ -24,7 +24,7 @@ class Price {
     upfrontDiscountAmount,
     allowCoupons,
     couponDiscount,
-    numberOfInstallments
+    numberOfInstallments,
   }) {
     this.active = active;
     this.baseAmount = baseAmount;
@@ -51,6 +51,7 @@ class Price {
  * @property {string} refundDate
  * @property {string} externalUrl
  * @property {string} terms
+ * @property {string} percentageRefund
  * @property {PriceData[]} prices
  */
 class Product {
@@ -73,7 +74,8 @@ class Product {
     refundDate,
     externalUrl,
     terms,
-    prices
+    percentageRefund,
+    prices,
   }) {
     this.available = available;
     this.productName = productName;
@@ -87,15 +89,12 @@ class Product {
     this.refundDate = refundDate;
     this.externalUrl = externalUrl;
     this.terms = terms;
-    this.prices = prices.map(price => new Price(price));
+    this.percentageRefund = percentageRefund;
+    this.prices = prices.map((price) => new Price(price));
   }
 }
 
 // Instantiate the Product object
-export const productInfo = new Product(JSON.parse(readFileSync('./data/qa_data.json', 'utf8')));
-
-
-
-
-
-
+export const productInfo = new Product(
+  JSON.parse(readFileSync("./data/qa_data.json", "utf8"))
+);
