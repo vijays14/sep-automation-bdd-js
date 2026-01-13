@@ -12,3 +12,15 @@ Feature: Display the steps of the checkout process
 
     Background:
         Given user is on the enrollment page
+
+    @sep08-1
+    Scenario: Verify the system displays steps of the Checkout Process
+        Then stepper circle 1 displays the step name "1-Start Application"
+        And stepper circle 2 displays the step name "2-Payment Plan"
+        And stepper circle 3 displays the step name "3-Review"
+
+    @sep08-2
+    Scenario: Verify the stepper circle 1 Start application is in blue color and stepper circle 2 & 3 are in grey color
+        Then stepper circle 1 Start application is in blue color
+        And stepper circle 2 Payment plan is in grey color
+        And Stepper circle 3 Review is in grey color
