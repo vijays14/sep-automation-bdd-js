@@ -1,4 +1,4 @@
-import { BasePage } from "./BasePage.js";
+import { BasePage } from './BasePage.js';
 
 export class StartApplicationPage extends BasePage {
   /**
@@ -163,22 +163,22 @@ export class StartApplicationPage extends BasePage {
     howDidYouHear = howDidYouHear.toLowerCase();
     await this.howDidYouHearAboutUsDropDown.click();
     switch (howDidYouHear) {
-      case "email":
+      case 'email':
         await this.emailOptionFromDropDown.click();
         break;
-      case "facebook":
+      case 'facebook':
         await this.facebookOptionFromDropDown.click();
         break;
-      case "google":
+      case 'google':
         await this.googleOption.click();
         break;
-      case "instagram":
+      case 'instagram':
         await this.instagramOptionFromDropDown.click();
         break;
-      case "linkedin":
+      case 'linkedin':
         await this.linkedInOptionFromDropDown.click();
         break;
-      case "twitter":
+      case 'twitter':
         await this.twitterOptionFromDropDown.click();
         break;
     }
