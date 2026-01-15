@@ -105,10 +105,6 @@ export class StartApplicationPage extends BasePage {
       "//p[@class='program-title primary-color']"
     );
 
-    this.programNameOnLeftSide = page.locator(
-      "//a[normalize-space()='Test Automation with Selenium']"
-    );
-
     this.programPrice = page.locator(
       "//div[@class='col-sm']/b[@class = 'info-primary']"
     );
