@@ -24,7 +24,7 @@ class Price {
     upfrontDiscountAmount,
     allowCoupons,
     couponDiscount,
-    numberOfInstallments
+    numberOfInstallments,
   }) {
     this.active = active;
     this.baseAmount = baseAmount;
@@ -49,6 +49,7 @@ class Price {
  * @property {string} programName
  * @property {string} startDate
  * @property {string} refundDate
+ * @property {string} refundPolicy
  * @property {string} externalUrl
  * @property {string} terms
  * @property {PriceData[]} prices
@@ -71,9 +72,10 @@ class Product {
     programName,
     startDate,
     refundDate,
+    refundPolicy,
     externalUrl,
     terms,
-    prices
+    prices,
   }) {
     this.available = available;
     this.productName = productName;
@@ -85,17 +87,14 @@ class Product {
     this.programName = programName;
     this.startDate = startDate;
     this.refundDate = refundDate;
+    this.refundPolicy = refundPolicy;
     this.externalUrl = externalUrl;
     this.terms = terms;
-    this.prices = prices.map(price => new Price(price));
+    this.prices = prices.map((price) => new Price(price));
   }
 }
 
 // Instantiate the Product object
-export const productInfo = new Product(JSON.parse(readFileSync('./data/qa_data.json', 'utf8')));
-
-
-
-
-
-
+export const productInfo = new Product(
+  JSON.parse(readFileSync('./data/qa_data.json', 'utf8'))
+);

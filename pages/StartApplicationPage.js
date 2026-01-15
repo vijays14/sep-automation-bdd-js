@@ -1,4 +1,4 @@
-import { BasePage } from "./BasePage.js";
+import { BasePage } from './BasePage.js';
 
 export class StartApplicationPage extends BasePage {
   /**
@@ -65,7 +65,7 @@ export class StartApplicationPage extends BasePage {
       "//mat-option/span[contains(text(), 'Twitter')]"
     );
 
-    this.referredByFriedOptionFromDropDown = page.locator(
+    this.referredByFriendOptionFromDropDown = page.locator(
       "//mat-option/span[contains(text(), 'Referred by a friend')]"
     );
 
@@ -93,6 +93,8 @@ export class StartApplicationPage extends BasePage {
       "//p[text() = 'Flexible payments plan available']"
     );
 
+    this.refundPolicyText = page.locator("//span[text()='100% refund']");
+
     this.programStartDate = page.locator(
       "//div[contains(text(), 'Program Start Date')]/b[@class='info-value']"
     );
@@ -101,6 +103,10 @@ export class StartApplicationPage extends BasePage {
 
     this.programNameOnInfoCard = page.locator(
       "//p[@class='program-title primary-color']"
+    );
+
+    this.programNameOnLeftSide = page.locator(
+      "//a[normalize-space()='Test Automation with Selenium']"
     );
 
     this.programPrice = page.locator(
@@ -124,8 +130,6 @@ export class StartApplicationPage extends BasePage {
     this.discountedPrice = page.locator("//b[@class='info-primary']");
 
     this.originalPrice = page.locator("//s[contains(.,'$')]");
-
-    
   }
 
   /**
@@ -163,22 +167,22 @@ export class StartApplicationPage extends BasePage {
     howDidYouHear = howDidYouHear.toLowerCase();
     await this.howDidYouHearAboutUsDropDown.click();
     switch (howDidYouHear) {
-      case "email":
+      case 'email':
         await this.emailOptionFromDropDown.click();
         break;
-      case "facebook":
+      case 'facebook':
         await this.facebookOptionFromDropDown.click();
         break;
-      case "google":
+      case 'google':
         await this.googleOption.click();
         break;
-      case "instagram":
+      case 'instagram':
         await this.instagramOptionFromDropDown.click();
         break;
-      case "linkedin":
+      case 'linkedin':
         await this.linkedInOptionFromDropDown.click();
         break;
-      case "twitter":
+      case 'twitter':
         await this.twitterOptionFromDropDown.click();
         break;
     }
