@@ -6,7 +6,6 @@ The Self Enrollment Portal System is designed to facilitate a secure and efficie
 1. [Prerequisites](#Prerequisites)
 2. [Environment Setup](#environment-setup)
 3. [Framework Structure and Usage](#framework-structure-and-usage)
-4. [Project and Git Workflow](#project-and-git-workflow)<br>
 
 ## Prerequisites
 
