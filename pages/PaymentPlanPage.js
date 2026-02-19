@@ -164,17 +164,15 @@ export class PaymentPlanPage extends BasePage {
     this.step3 = page.locator("//div[@class='step-circle'][contains(.,'3')]");
 
     this.UpfrontText = page.locator("//span[@class='payment-type']");
-
-
   }
 
   async selectPaymentPlan(paymentPlan) {
     paymentPlan = paymentPlan.toLowerCase();
     switch (true) {
-      case paymentPlan.includes('upfront'):
+      case paymentPlan.includes("upfront"):
         await this.upfrontPaymentOption.click();
         break;
-      case paymentPlan.includes('installments'):
+      case paymentPlan.includes("installments"):
         await this.installmentsPaymentOption.click();
         break;
       default:
@@ -185,7 +183,4 @@ export class PaymentPlanPage extends BasePage {
   async clickNextButton() {
     await this.activeNextButton.click();
   }
-
-
-
 }

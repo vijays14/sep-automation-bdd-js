@@ -11,21 +11,21 @@ Feature: Program start dates and Refund dates
     # The step in the Background is executed before each scenario
     Background:
         Given user is on the enrollment page
-
+    @sep11-1
     Scenario: Verify that the Program start date and refund date are displayed
         Then the program start date is displayed
         Then the program refund date is displayed
-
+    @sep11-2
     Scenario: Verify that the program start date and refund date are correct
         Then the displayed program start date is correct
         Then the displayed program refund date is correct
-
+    @sep11-3
     Scenario: Verify that the refund is 100%
         Then the displayed refund policy shows 100%
         Then the 100% refund text in blue color
 
-    Scenario: Verify that upfront pay saves $100
-        Then the upfront pay saves $100 is displayed
-        Then the upfront pay saves $100 is displayed in Green color font
+    @sep11-4
+    Scenario: Verify the Program name
+        Then the program name displays Test Automation with Selenium
 
 
