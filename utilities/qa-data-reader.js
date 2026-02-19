@@ -25,6 +25,7 @@ class Price {
     allowCoupons,
     couponDiscount,
     numberOfInstallments,
+    numberOfInstallments,
   }) {
     this.active = active;
     this.baseAmount = baseAmount;
@@ -49,6 +50,7 @@ class Price {
  * @property {string} programName
  * @property {string} startDate
  * @property {string} refundDate
+ * @property {string} refundPolicy
  * @property {string} externalUrl
  * @property {string} terms
  * @property {string} percentageRefund
@@ -72,8 +74,10 @@ class Product {
     programName,
     startDate,
     refundDate,
+    refundPolicy,
     externalUrl,
     terms,
+    prices,
     percentageRefund,
     prices,
   }) {
@@ -87,6 +91,7 @@ class Product {
     this.programName = programName;
     this.startDate = startDate;
     this.refundDate = refundDate;
+    this.refundPolicy = refundPolicy;
     this.externalUrl = externalUrl;
     this.terms = terms;
     this.percentageRefund = percentageRefund;
