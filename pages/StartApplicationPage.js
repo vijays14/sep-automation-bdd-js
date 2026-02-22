@@ -93,6 +93,8 @@ export class StartApplicationPage extends BasePage {
       "//p[text() = 'Flexible payments plan available']",
     );
 
+    this.refundPolicyText = page.locator("//span[text()='100% refund']");
+
     this.programStartDate = page.locator(
       "//div[contains(text(), 'Program Start Date')]/b[@class='info-value']",
     );
