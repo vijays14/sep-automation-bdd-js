@@ -29,7 +29,13 @@ Then(
 );
 
 Then('Verify the enrollment page displays product price', async function () {
-  await expect(startApplicationPage.programPrice.innerText()).toBeVisible();
+  let priceOnPage = Number(
+    (await startApplicationPage.programPrice.innerText()).replace(/\D/g, ''),
+  );
+  console.log(priceOnPage);
+  expect(priceOnPage).toBeLessThan(
+    productInfo.prices.find((p) => p.type === 'one-time')?.baseAmount ?? 0,
+  );
 });
 
 Then('Verify the flexible payment plan text is displayed', async function () {
@@ -41,18 +47,39 @@ Then('Verify the flexible payment plan text is displayed', async function () {
 Then(
   'Verify Program start date is displayed in Month Day,Year format',
   async function () {
-    await expect(startApplicationPage.programStartDate).toHaveValue(
-      'Apr 10,2025',
+    await expect(startApplicationPage.programStartDate).toHaveText(
+      productInfo.startDate,
+    );
+    console.log(
+      'Verified start date',
+      await startApplicationPage.programStartDate.textContent(),
     );
   },
 );
 
 Then(
   'Verify Final Refund date is displayed in Month Day,Year format',
-  async function () {},
+  async function () {
+    await expect(startApplicationPage.refundEndDate).toHaveText(
+      productInfo.refundDate,
+    );
+    console.log(
+      'RefundDate verified',
+      await startApplicationPage.refundEndDate.textContent(),
+    );
+  },
 );
 
 Then(
   'Verify Refund policy text is displayed on Enrollment page',
-  async function () {},
+  async function () {
+    await expect(startApplicationPage.refundPolicyText).toHaveText(
+      productInfo.refundPolicy,
+    );
+
+    console.log(
+      'Refund Policy Text verified',
+      await startApplicationPage.refundPolicyText.textContent(),
+    );
+  },
 );

@@ -50,7 +50,6 @@ class Price {
  * @property {string} startDate
  * @property {string} refundDate
  * @property {string} refundPolicy
- * @property {string} refundPolicy
  * @property {string} externalUrl
  * @property {string} terms
  * @property {string} percentageRefund
