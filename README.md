@@ -81,5 +81,3 @@ The `package.json` file for the "sep-automation" project includes several key se
 - **`type`**: Specifies the module system, set to "module" for ES Module support.
 
 This setup facilitates BDD-style testing with CucumberJS and Playwright, and includes cross-platform support for viewing test reports.<br>
-
-Happy testing!
