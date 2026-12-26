@@ -1,4 +1,4 @@
-# SEP Automation Framework
+# Self Enrollment Portal System(SEP) Automation Framework
 
 The Self Enrollment Portal System is designed to facilitate a secure and efficient checkout experience for customers purchasing products or services online. This system encompasses features such as product selection, personal details entry, payment plan selection, terms and conditions agreement, and payment processing.
 
